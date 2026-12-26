@@ -5,6 +5,22 @@ This demo shows how to easily install a Control Plane on local by docker-compose
 > Note: See the doc [Install Control Plane](https://pipecd.dev/docs/installation/install-control-plane/) for production-ready installation.
 
 
+## Choosing a project
+
+The demo defines `control-plane-local` as a debug project in
+[control-plane-config.yaml](volume/pipecd-config/control-plane-config.yaml).
+You can sign in with the credentials below, but the console cannot change this
+project's static admin credentials or role-based access control (RBAC) settings.
+
+To try those settings, create a separate project on the PipeCD Owner Page:
+
+1. Before starting the demo, add `- "127.0.0.1:9182:9082"` to the `ports` list
+   for `pipecd-ops` in [docker-compose.yaml](docker-compose.yaml).
+2. Start the demo as described below, then open [Add Project](http://127.0.0.1:9182/projects/add)
+   and enter a unique project ID.
+3. Save the generated static admin credentials. In the confirmation steps below,
+   use your new project ID and credentials instead of the demo values.
+
 ## Installation
 1. Change the image versions in [docker-compose.yaml](docker-compose.yaml) if you want.
 
